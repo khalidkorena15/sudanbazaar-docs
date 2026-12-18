@@ -12,6 +12,8 @@ This repository documents how the platform was planned, built, deployed, tested,
 |---|---|
 | Opening | Thursday 17 Dec 2026, 6 to 11 PM (Cairo / Khartoum time) |
 | Visits (24 h, Cloudflare) | 875 visits, 1,270 page views |
+| Accounts signed in | At least 72 different people, 46 of them new on the night |
+| Booth visits | 533 |
 | Countries | More than 20, led by Egypt, the US, Saudi Arabia, Poland, the UAE, Sudan and the UK |
 | Devices | 657 mobile, 560 desktop, 54 tablet |
 | Server error rate (5xx) | 0.01% |

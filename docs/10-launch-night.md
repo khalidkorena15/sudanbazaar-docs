@@ -53,6 +53,23 @@ The tall spikes in the 24-hour view are deploys (building the containers), not v
 
 ![Page views and visits over time](../images/cf-visitors.jpg)
 
+## Inside the platform (database)
+
+| Metric | Value |
+|---|---|
+| Accounts in total | 122 |
+| New accounts since the rehearsal (16 Dec) | 76 |
+| New accounts during the opening (6 to 11 PM) | 46 |
+| Different accounts that signed in from opening day | at least 72 (visitors, vendors and staff) |
+| Booth visits on opening day | 533 |
+| Most people inside the market at the same moment | about 22 |
+
+People came and went over the five hours, so the number inside at any one moment was much lower than the number who took part.
+
+### From visit to market
+
+Of 875 site visits, 225 reached the market page and 46 new accounts were made during the opening. Most people who opened the site did not sign up. Two reasons stand out: the market is members only, so every visitor has to register first, and some iPhone visitors hit an error page on the home page (see below). Both are on the list for the next bazaar.
+
 ### Where visitors came from (page views)
 
 | Country | Page views |
@@ -78,7 +95,7 @@ Plus Ireland, Germany, France, Qatar, Singapore and others: more than 20 countri
 | Some songs would not upload | Cloudflare's firewall blocked the files for their content | Re-encoded each song and uploaded again |
 | An upload page failed right after a deploy | The open page belonged to the previous version | Reload the page |
 | Room size setting not applied | The value was not passed into the container | Passed it through the production Compose file, redeployed, confirmed inside the container |
-| Error page for one iPhone visitor | On the device, not the server (no server errors logged) | Fresh tab or another device; deeper fix planned |
+| Error page on the home page for some iPhone visitors | The 3D scene behind the home page title needs WebGL. When the phone could not start it (low memory, Lockdown Mode, or an in-app browser), the whole page fell to the error screen. It happened on the phone, so no server error was logged | Fresh tab or another device on the night. Fix planned: keep the still picture when 3D fails, switch the market to lite mode instead of the error page, and log phone errors on the server |
 | One failed Google sign-in | Sign-in code expired or used twice | Signing in again works |
 
 ## After closing

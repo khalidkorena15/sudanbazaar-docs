@@ -14,7 +14,8 @@
 
 | Area | Change |
 |---|---|
-| Older iPhones and in-app browsers | Find out which browser features fail on older iOS and add fallbacks |
+| iPhones and in-app browsers | Keep the home page working when the 3D scene cannot start, fall back to lite mode in the market, and record phone errors on the server |
+| Sign-up | Fewer steps from the first visit to the market, and a clearer Google button. Track where people stop |
 | Caching | Raise the cache hit rate from about 13% to cut data served |
 | Music uploads | Convert files on the server automatically, so the firewall never sees the original |
 | Monitoring | CloudWatch alarms that send a message, instead of checking charts by hand |
