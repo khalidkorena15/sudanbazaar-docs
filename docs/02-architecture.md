@@ -15,7 +15,7 @@ flowchart LR
     RT["Live market server<br/>(Colyseus)"]
     PG[("PostgreSQL")]
     RD[("Redis")]
-    S3[("Object storage<br/>(MinIO-compatible)")]
+    ST[("MinIO<br/>(files on the app server disk)")]
   end
 
   subgraph VOICE["Voice server (AWS EC2)"]
@@ -27,7 +27,7 @@ flowchart LR
   GW --> WEB
   GW --> RT
   WEB --> PG
-  WEB --> S3
+  WEB --> ST
   WEB -- "events" --> RD
   RD -- "events" --> RT
   RT --> PG
@@ -44,7 +44,7 @@ flowchart LR
 | **Voice server** | Routes audio between people. Each browser only subscribes to the voices it should hear, so bandwidth grows with neighbours, not with the crowd |
 | **PostgreSQL** | Users, stores, products, bazaars, bookings, leads, reports, moderation log |
 | **Redis** | Shared rate limits, short caches, and an events channel so changes made on the website (a booth edit, a ban) reach the live market at once |
-| **Object storage** | Product photos, logos, music, vendor greetings and verification documents |
+| **MinIO** | Product photos, logos, music, vendor greetings and verification documents. Runs in Docker on the app server and keeps files on its disk (not AWS S3) |
 | **Gateway** | One HTTPS entry for the web app and the live market |
 
 ## What happens when a visitor enters
@@ -69,6 +69,18 @@ sequenceDiagram
     V->>V: pick which voices to hear and how loud
   end
 ```
+
+## What happens when a visitor walks up to a kiosk
+
+Product details appear only when a visitor gets close to a kiosk, and this puts almost no load on the server:
+
+1. **On entering the market**, the phone asks the web app once for all the booths: names, products, prices and offers.
+2. **The web app checks Redis first.** If the booths were loaded in the last minute, it answers from Redis. If not, it asks PostgreSQL once, keeps the result in Redis for a minute, and answers. A crowd entering at the same time costs the database one query, not hundreds.
+3. **The phone keeps all booth data.** When the visitor walks up to a kiosk, its panel opens from data already on the phone. No request to the server and no database query.
+4. **Product photos load only when they are shown**, through Cloudflare, then the web app, then MinIO. After that the browser keeps them, so the next look costs nothing.
+5. **The people around** come from the live market server, and **the vendor's voice** from the voice server.
+
+So standing at a kiosk never touches the database. The only server work is the first load of each photo, which Cloudflare caching takes off the server.
 
 ## Key design choices
 

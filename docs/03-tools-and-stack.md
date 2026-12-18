@@ -11,7 +11,7 @@
 | Voice | LiveKit (server v1.13) and livekit-client | Voice rooms, radio, broadcast, vendor camera |
 | Database | PostgreSQL 16 with Drizzle ORM | Data and migrations |
 | Cache and events | Redis 7 | Rate limits, caches, events channel |
-| File storage | MinIO-compatible object storage | Photos, music, greetings, documents |
+| File storage | MinIO (self-hosted, in Docker on the app server) | Photos, music, greetings, documents |
 | Image processing | sharp | WebP conversion and thumbnails |
 | Styling | Tailwind CSS | Light and dark themes, Arabic right-to-left layout |
 | Package manager | pnpm workspaces | One repository with web, realtime and shared packages |

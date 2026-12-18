@@ -6,7 +6,7 @@ Two virtual servers on AWS EC2 in **eu-north-1 (Stockholm)**, both Ubuntu 24.04 
 
 | Server | Type | Size | Runs |
 |---|---|---|---|
-| bazaar-app | m7i-flex.large | 2 vCPU, 8 GB RAM, 25 GB disk | Gateway, web app, live market, PostgreSQL, Redis, object storage |
+| bazaar-app | m7i-flex.large | 2 vCPU, 8 GB RAM, 25 GB disk | Gateway, web app, live market, PostgreSQL, Redis, MinIO file storage |
 | bazaar-voice | c7i-flex.large | 2 vCPU, 4 GB RAM, 10 GB disk | LiveKit and its own Caddy |
 
 Voice sits on its own server so heavy audio traffic can never slow down the website or the market, and the other way round. The two servers are in different availability zones.
@@ -40,7 +40,7 @@ The script is safe to run twice: anything that already exists is reused.
 
 **SSH.** Port 22 is open only to AWS's own browser terminal (EC2 Instance Connect), not to the internet. There are no SSH keys to lose.
 
-**Database, Redis and storage** have no public ports at all. They are reachable only inside Docker on the app server.
+**Database, Redis and MinIO** have no public ports at all. They are reachable only inside Docker on the app server.
 
 ## Cloudflare
 
@@ -63,6 +63,15 @@ The script is safe to run twice: anything that already exists is reused.
 | Voice subdomain | LiveKit signalling and media |
 
 A test address was used before launch, then the site moved to the main domain and the test data was deleted.
+
+## Storage
+
+There is no AWS S3 bucket. Photos, music and documents are stored by MinIO, which runs in Docker on the app server and keeps its files on the same disk as the database. This keeps cost and setup low for the first bazaars. Two things follow from it:
+
+- **Disk space** is shared by vendor photos and the database, so it is checked after each bazaar.
+- **One disk holds everything**, which is why the whole app disk is snapshotted before and after each bazaar.
+
+Moving files to S3 is an option for later, when the number of vendors grows.
 
 ## Secrets
 
